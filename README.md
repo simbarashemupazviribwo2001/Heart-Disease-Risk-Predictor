@@ -2,7 +2,7 @@
 
 A web app that estimates a person's 10-year risk of coronary heart disease (CHD) from routine measurements such as age, blood pressure, cholesterol and smoking. The project runs end to end: data stored in MySQL, analysis and modelling in Python, an interactive Streamlit app, and a Power BI dashboard.
 
-**Live app:** _add your Streamlit link here after deploying_
+**Live app:** https://heart-disease-risk-predictor-zww3fcoutvxnj3tg8quswa.streamlit.app/
 
 ![The risk calculator showing an estimate and the factors behind it](images/app-result.png)
 
