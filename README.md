@@ -55,14 +55,12 @@ I didn't assume the fanciest algorithm would win. Six contenders went through th
 
 | Model | ROC-AUC | Recall | Precision |
 |---|---|---|---|
-| Logistic regression | 0.73* | 0.143 | 0.727 |
+| Logistic regression | - | 0.143 | 0.727 |
 | Balanced logistic regression | 0.734 | 0.679 | 0.287 |
 | **Balanced logistic regression + RFE** ← used in the app | **0.733** | **0.670** | **0.287** |
 | Linear SVM | 0.735 | 0.696 | 0.279 |
 | Random forest | 0.711 | 0.268 | 0.411 |
 | XGBoost | 0.694 | 0.500 | 0.284 |
-
-*_fill in from `roc_auc_score(y_test, lr.predict_proba(X_test_scaled)[:, 1])` — expect ~0.73_
 
 Five-fold cross-validation backed this up: a mean ROC-AUC of **0.734 (± 0.017)**, right in line with the test numbers. Nothing here was a lucky split.
 
@@ -140,7 +138,7 @@ The versions in `requirements.txt` match what the model was trained with — a d
 
 ## Data source
 
-Public Framingham-style heart study dataset — _link here_.
+Public Framingham-style heart study dataset — https://www.kaggle.com/code/micahshull/python-heart-disease-framingham
 
 ---
 
