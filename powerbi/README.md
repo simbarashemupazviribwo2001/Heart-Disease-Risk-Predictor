@@ -51,4 +51,36 @@ developed using Python and Streamlit.
 
 Simbarashe Mupazviribwo
 BSc (Hons) Applied Statistics
-Midlands State University<img width="4032" height="1790" alt="image" src="https://github.com/user-attachments/assets/97505bad-001c-419d-b6cb-8e46392b9bf4" />
+Midlands State University
+
+---
+
+## Dashboard Gallery
+
+The Power BI report contains six interactive pages covering
+patient characteristics, cardiovascular risk factors,
+machine learning performance, and patient-level risk exploration.
+
+### Executive Dashboard
+
+Screenshot%202026-12-16%20201745.png
+
+### Patient Risk Segmentation
+
+Screenshot%202026-12-16%20201827.png
+
+### Risk Factor Analysis
+
+Screenshot%202026-12-16%20201854.png
+
+### Machine Learning Performance
+
+Screenshot%202026-12-16%20201924.png
+
+### Feature Importance
+
+Screenshot%202026-12-16%20201949.png
+
+### Patient Explorer
+
+Screenshot%202026-12-16%20202015.png
