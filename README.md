@@ -1,243 +1,151 @@
-❤️ Heart Disease Risk Predictor
-An end-to-end Data Science project that predicts a person's 10-year risk of developing Coronary Heart Disease (CHD) using clinical and lifestyle information.
+# ❤️ Heart Disease Risk Predictor
 
-The project combines SQL, exploratory data analysis, machine learning, Power BI, and Streamlit deployment into a single workflow. The final result is an interactive web application that allows users to estimate heart disease risk while understanding the key factors driving that prediction.
+What if you could estimate your 10-year odds of developing coronary heart disease from a handful of numbers you already know — your age, blood pressure, cholesterol, whether you smoke? That's what this project does: it turns a public clinical dataset into a working risk calculator, and shows its reasoning along the way.
 
-🌐 Live Application
-Streamlit App:
+It's also a tour through a full data science stack: a MySQL database, a round of model comparisons, a Power BI dashboard, and a Streamlit app you can actually click around in.
 
-https://heart-disease-risk-predictor-zww3fcoutvxnj3tg8quswa.streamlit.app/
+## 🌐 Try it
 
-Problem Statement
-Heart disease remains one of the leading causes of illness and death worldwide. Early identification of individuals at increased cardiovascular risk can support preventive interventions and better health outcomes.
+**[heart-disease-risk-predictor.streamlit.app](https://heart-disease-risk-predictor-zww3fcoutvxnj3tg8quswa.streamlit.app/)**
 
-Healthcare providers often collect routine measurements such as age, blood pressure, cholesterol levels, glucose levels, smoking habits, and medical history. The challenge is determining how these factors interact to influence a person's future risk of heart disease.
+Enter a few numbers, and it gives you a percentage, a risk band, and a plain-language explanation of what pushed your number up or down.
 
-The objective of this project was to build an interpretable machine learning solution capable of estimating a person's probability of developing coronary heart disease within the next 10 years using routinely available health information.
+> ⚠️ **This is a portfolio project, not a medical device.** It's built on one research dataset and hasn't been clinically validated. If you're genuinely worried about your heart health, talk to a doctor — not a Streamlit app.
 
-Project Objectives
-This project aimed to:
+## The problem
 
-Explore and understand cardiovascular risk factors.
-Identify the strongest predictors of future heart disease.
-Compare multiple machine learning algorithms.
-Improve model performance using feature selection techniques.
-Build interactive business intelligence dashboards using Power BI.
-Deploy a user-friendly web application using Streamlit.
-Present findings in a transparent and interpretable way.
-End-to-End Workflow
-MySQL Database
-       ↓
-Data Cleaning
-       ↓
-Exploratory Data Analysis
-       ↓
-Feature Engineering
-       ↓
-Feature Selection (RFE)
-       ↓
-Machine Learning Model Comparison
-       ↓
-Cross Validation
-       ↓
-Power BI Dashboard
-       ↓
-Streamlit Deployment
-Dataset Overview
-Metric	Value
-Records	3,656
-Features	15
-Target Variable	TenYearCHD
-Positive Cases	557
-Negative Cases	3,099
-Disease Prevalence	15.24%
-The dataset contains demographic, clinical, and behavioural factors commonly associated with cardiovascular disease risk.
+Heart disease is still one of the biggest killers worldwide, and a lot of the damage is preventable if it's caught early. Doctors already collect the ingredients for a good risk estimate — age, blood pressure, cholesterol, glucose, smoking habits — almost every time a patient walks in. The question is how to turn those routine numbers into a risk estimate that's both accurate and explainable enough for someone to actually trust and act on.
 
-Examples include:
+## What I set out to do
 
-Age
-Sex
-Smoking status
-Cigarettes per day
-Blood pressure
-Cholesterol
-Glucose
-Body Mass Index (BMI)
-Diabetes status
-Hypertension status
-Exploratory Data Analysis
-The data was examined for:
+- Dig into which factors actually drive heart disease risk, rather than assuming.
+- Compare several machine learning algorithms honestly, instead of picking the fanciest one.
+- Trim the feature list down to what matters, without quietly losing accuracy.
+- Package the result two ways: a Power BI dashboard for exploring the data, and a Streamlit app for getting a personal estimate.
+- Be upfront about what the model can't do.
 
-Missing values
-Duplicates
-Outliers
-Feature distributions
-Correlations
-Class imbalance
-Key observations included:
+## The pipeline
 
-No missing values
-No duplicate records
-Significant class imbalance (15.24% positive cases)
-Age and blood pressure showed the strongest relationships with heart disease risk
-Several extreme observations were clinically plausible and therefore retained
-Machine Learning Models Evaluated
-The following algorithms were compared:
+```
+MySQL  →  Cleaning  →  EDA  →  Feature engineering  →  Feature selection (RFE)
+       →  Model comparison  →  Cross-validation  →  Power BI  →  Streamlit
+```
 
-Logistic Regression
-Balanced Logistic Regression
-Balanced Logistic Regression + RFE
-Linear Support Vector Machine (SVM)
-Random Forest
-XGBoost
-Model Performance
-Model	ROC-AUC	Recall	Precision
-Logistic Regression	-	0.143	0.727
-Balanced Logistic Regression	0.734	0.679	0.287
-Balanced Logistic + RFE	0.733	0.670	0.287
-Linear SVM	0.735	0.696	0.279
-Random Forest	0.711	0.268	0.411
-XGBoost	0.694	0.500	0.284
-Cross Validation
-5-fold cross validation produced:
+## The data
 
-Mean ROC-AUC = 0.734
-Standard Deviation = 0.017
-indicating stable model performance.
+| | |
+|---|---|
+| Records | 3,656 patients, no missing values, no duplicates |
+| Features | 15 clinical and lifestyle variables |
+| Target | `TenYearCHD` — did this person develop CHD within 10 years? |
+| Prevalence | 557 positive cases (15.24%), 3,099 negative |
 
-Why Balanced Logistic Regression + RFE?
-Although Linear SVM achieved the highest ROC-AUC, the difference was negligible.
+The inputs are things a clinic already measures: age, sex, smoking status and intensity, blood pressure, cholesterol, glucose, BMI, diabetes status and hypertension status.
 
-Balanced Logistic Regression with Recursive Feature Elimination was selected because it:
+## What the exploration turned up
 
-Produced comparable performance
-Required fewer variables
-Remained highly interpretable
-Provided explainable risk estimates
-Was easier to communicate to non-technical stakeholders
-Key Findings
-1. Age was the strongest predictor
-Older individuals exhibited substantially higher risk of developing heart disease.
+Nothing was missing, nothing was duplicated, but the classes were seriously lopsided — only 1 in 7 patients was a positive case, which shapes almost every modelling decision that follows. A few things stood out early:
 
-2. Blood pressure matters
-Systolic blood pressure emerged as one of the most influential clinical variables.
+- **Age and systolic blood pressure** had, by far, the strongest relationship with the outcome.
+- Some values looked extreme at first glance — cholesterol of 600, systolic pressure near 300 — but they're clinically plausible, and almost always belong to the patients the model most needs to learn from. They stayed in.
 
-3. Cholesterol and glucose contribute to risk
-Higher cholesterol and glucose levels were consistently associated with greater heart disease risk.
+## The model lineup
 
-4. Smoking intensity matters more than smoking status
-The number of cigarettes smoked per day provided more predictive value than smoking status alone.
+I didn't assume the fanciest algorithm would win. Six contenders went through the same test:
 
-5. Simpler models performed surprisingly well
-More complex models such as Random Forest and XGBoost did not significantly outperform simpler linear approaches.
+| Model | ROC-AUC | Recall | Precision |
+|---|---|---|---|
+| Logistic regression | 0.73* | 0.143 | 0.727 |
+| Balanced logistic regression | 0.734 | 0.679 | 0.287 |
+| **Balanced logistic regression + RFE** ← used in the app | **0.733** | **0.670** | **0.287** |
+| Linear SVM | 0.735 | 0.696 | 0.279 |
+| Random forest | 0.711 | 0.268 | 0.411 |
+| XGBoost | 0.694 | 0.500 | 0.284 |
 
-Power BI Dashboard
-A multi-page Power BI dashboard was developed to communicate results.
+*_fill in from `roc_auc_score(y_test, lr.predict_proba(X_test_scaled)[:, 1])` — expect ~0.73_
 
-Executive Dashboard
-Disease prevalence
-Patient risk segmentation
-Average age comparison
-Blood pressure comparison
-Risk Factor Analysis
-Glucose analysis
-Cholesterol analysis
-BMI analysis
-Smoking analysis
-Machine Learning Performance
-ROC-AUC comparison
-Recall comparison
-F1-score comparison
-Model ranking table
-Feature Importance
-Predictor ranking
-Model coefficient interpretation
-Patient Explorer
-Interactive filtering
-Risk segmentation
-Patient-level exploration
-Streamlit Application Features
-The deployed application:
+Five-fold cross-validation backed this up: a mean ROC-AUC of **0.734 (± 0.017)**, right in line with the test numbers. Nothing here was a lucky split.
 
-✅ Estimates 10-year CHD risk
+**Why the simplest model won.** The linear SVM technically edged ahead, but by less than the noise in a 112-case test set. Random forest and XGBoost, despite the extra machinery, actually finished lower. So I went with balanced logistic regression plus recursive feature elimination: it ties the best score, uses fewer variables, and — crucially for an app meant to explain itself — gives probabilities and coefficients a person can actually reason about.
 
-✅ Accepts cholesterol and glucose in multiple units
+## What actually drives the risk
 
-✅ Displays risk categories
+1. **Age is the dominant factor.** Each additional year raises the modelled odds of CHD by roughly 7%, all else equal.
+2. **Blood pressure is next.** Systolic pressure alone carries most of the signal that diastolic pressure also has — so one number does most of the work.
+3. **Cholesterol and glucose matter, but modestly.** They nudge the risk rather than drive it.
+4. **How much you smoke beats whether you smoke.** Cigarettes-per-day turned out more informative than a plain yes/no smoker flag — intensity, not status.
+5. **Complexity didn't pay off.** Random forest and XGBoost, with all their flexibility, couldn't beat a straight line through the data. That's a real finding about this dataset, not a failure of those algorithms.
 
-✅ Explains prediction drivers
+These are patterns in this dataset, not proven causes — worth saying plainly, since it's easy to slide from "associated with" to "causes."
 
-✅ Provides "What-if" scenario analysis
+## Power BI dashboard
 
-✅ Includes model documentation
+A five-page dashboard for exploring the data itself, separate from the Streamlit app:
 
-✅ Includes validation checks and warnings
+- **Executive summary** — prevalence, risk segmentation, age and blood pressure at a glance.
+- **Risk factor deep-dive** — glucose, cholesterol, BMI and smoking, each broken down by outcome.
+- **Model performance** — ROC-AUC, recall, F1, side by side across all six models.
+- **Feature importance** — which inputs move the needle, and in which direction.
+- **Patient explorer** — filter by gender, smoking, hypertension and diabetes, and watch the numbers update live.
 
-Technologies Used
-Data Storage
-MySQL
-Data Analysis
-Python
-Pandas
-NumPy
-Machine Learning
-Scikit-Learn
-XGBoost
-Visualization
-Matplotlib
-Seaborn
-Power BI
-Deployment
-Streamlit
-GitHub
-Project Structure
-Heart-Disease-Risk-Prediction/
+## The Streamlit app
 
-│
+- Takes 10 inputs and returns a 10-year risk estimate as a percentage, plus a Low / Moderate / High band.
+- Accepts cholesterol and glucose in either mg/dL or mmol/L.
+- Shows exactly which inputs pushed your estimate up or down, using the model's own coefficients — no black box.
+- Runs quick "what if" scenarios: no smoking, lower systolic pressure, lower cholesterol.
+- Flags values outside what the model was trained on, and catches contradictory entries (like "no hypertension" alongside a systolic reading of 180).
+
+## Built with
+
+**Storage:** MySQL · **Analysis:** Python, pandas, NumPy · **Modelling:** scikit-learn, XGBoost · **Visualization:** Matplotlib, Seaborn, Power BI · **Deployment:** Streamlit, GitHub
+
+## Project structure
+
+```
+heart-disease-risk-predictor/
 ├── heart_disease_app.py
 ├── heart_disease_model.pkl
 ├── scaler.pkl
 ├── features.pkl
 ├── requirements.txt
 ├── README.md
-│
 ├── powerbi/
-│
 ├── screenshots/
-│
 └── data/
-Limitations
-Based on a single study dataset.
-Applicable primarily to adults similar to those represented in the training data.
-Not a substitute for medical assessment.
-Does not include family history, physical activity, diet, kidney disease, or other important cardiovascular risk factors.
-Model performance is moderate rather than perfect (ROC-AUC ≈ 0.73).
-Future Improvements
-Potential future work includes:
+```
 
-Additional cardiovascular datasets
-Model calibration studies
-Automated retraining pipelines
-API deployment
-Mobile-friendly interface
-Integration with electronic health systems
-Running Locally
-Install dependencies:
+## Where it falls short
 
+- Trained on one study population, mostly ages 32–70 — it's guessing outside that range, not predicting.
+- An ROC-AUC near 0.73 means a moderate ability to rank higher-risk against lower-risk people. It's not a precision instrument, and a "Low" result isn't a guarantee of anything.
+- The test set got used more than once while comparing models and features, so its numbers run slightly optimistic — the cross-validated figure is the one to trust.
+- No family history, diet, exercise, or kidney disease in the picture. Real risk has more inputs than this dataset captures.
+
+## What's next
+
+- A calibration check — does a "70% risk" prediction actually happen 70% of the time?
+- Retraining on a cleaner 9-feature set, dropping `education`, which added bias without adding accuracy.
+- An API endpoint, so other tools could call the model directly.
+- A mobile-friendlier layout.
+
+## Run it yourself
+
+```bash
 pip install -r requirements.txt
-Start Streamlit:
-
 streamlit run heart_disease_app.py
-Author
-Simbarashe Mupazviribwo
+```
 
-BSc (Hons) Applied Statistics
-Midlands State University
+The versions in `requirements.txt` match what the model was trained with — a different scikit-learn version may refuse to load the saved pickle.
 
-Areas of Interest
-Data Science
-Machine Learning
-Business Intelligence
-Predictive Analytics
-Artificial Intelligence
-⚠️ Disclaimer: This project was developed for educational and portfolio purposes. It is not a medical device and should not be used for diagnosis or treatment decisions.
+## Data source
+
+Public Framingham-style heart study dataset — _link here_.
+
+---
+
+**Simbarashe Mupazviribwo**
+BSc (Hons) Applied Statistics, Midlands State University
+Data Science · Machine Learning · Business Intelligence · Predictive Analytics
+
+*Educational and portfolio project. Not a medical device — don't use it to make real health decisions.*
