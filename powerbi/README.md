@@ -61,26 +61,26 @@ The Power BI report contains six interactive pages covering
 patient characteristics, cardiovascular risk factors,
 machine learning performance, and patient-level risk exploration.
 
-### Executive Dashboard
+## Dashboard Gallery
 
-Screenshot%202026-12-16%20201745.png
+The Power BI report contains six interactive pages covering patient characteristics, cardiovascular risk factors, machine learning performance, and patient-level risk exploration.
+
+### Executive Dashboard
+![Executive Dashboard](Screenshot%202026-12-16%20201745.png)
 
 ### Patient Risk Segmentation
-
-Screenshot%202026-12-16%20201827.png
+![Patient Risk Segmentation](Screenshot%202026-12-16%20201827.png)
 
 ### Risk Factor Analysis
-
-Screenshot%202026-12-16%20201854.png
+![Risk Factor Analysis](Screenshot%202026-12-16%20201854.png)
 
 ### Machine Learning Performance
-
-Screenshot%202026-12-16%20201924.png
+![Machine Learning Performance](Screenshot%202026-12-16%20201924.png)
 
 ### Feature Importance
-
-Screenshot%202026-12-16%20201949.png
+![Feature Importance](Screenshot%202026-12-16%20201949.png)
 
 ### Patient Explorer
+![Patient Explorer](Screenshot%202026-12-16%20202015.png)
 
 Screenshot%202026-12-16%20202015.png
