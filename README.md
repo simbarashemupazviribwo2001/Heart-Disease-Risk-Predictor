@@ -152,7 +152,11 @@ Heart-Disease-Risk-Predictor/
  
 The application artifacts (`.pkl`) are required for inference. The MySQL database is needed to rerun the extraction stage, but **not** to use the deployed calculator.
  
-## Run locally
+## Run it
+ 
+**Option 1 — GitHub Codespaces (no setup required).** Click **Code → Codespaces → Create codespace on main** on this repository. A cloud environment builds automatically, installs every dependency, and launches the app in a live browser preview — nothing to install locally.
+ 
+**Option 2 — Run locally:**
  
 ```bash
 pip install -r requirements.txt
