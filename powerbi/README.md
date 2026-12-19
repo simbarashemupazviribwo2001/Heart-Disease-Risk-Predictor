@@ -83,4 +83,4 @@ The Power BI report contains six interactive pages covering patient characterist
 ### Patient Explorer
 ![Patient Explorer](Screenshot%202026-12-16%20202015.png)
 
-Screenshot%202026-12-16%20202015.png
+
