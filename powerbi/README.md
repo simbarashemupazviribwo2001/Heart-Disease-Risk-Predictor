@@ -81,8 +81,8 @@ machine learning performance, and patient-level risk exploration.
 
 ### Feature Importance
 ![Feature Importance](Screenshot%202026-12-16%20201949.png)
-*Age and systolic blood pressure dominate the model's predictions. Education is the only feature pointing the opposite direction , a flag that led to it being dropped from later versions.*
+*Age and systolic blood pressure dominate the model's predictions. Education showed a negative coefficient in the fitted Logistic Regression model. This indicates a negative association with the model's predicted CHD outcome after accounting for the other included variables. It should not be interpreted as a causal effect.*
 
 ### Patient Explorer
 ![Patient Explorer](Screenshot%202026-12-16%20202015.png)
-*Filter by gender, smoking, hypertension or diabetes to see average risk shift across subgroups , the full-population average lands at 15.32%, matching the dataset's actual 15.24% CHD rate.*
+*Filter by gender, smoking, hypertension or diabetes to see average risk shift across subgroups , The average adjusted predicted risk was 15.32%, compared with an observed CHD prevalence of 15.24%. Individual probability calibration requires further validation.*
