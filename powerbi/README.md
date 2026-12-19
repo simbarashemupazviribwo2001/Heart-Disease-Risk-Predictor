@@ -61,22 +61,29 @@ The Power BI report contains six interactive pages covering
 patient characteristics, cardiovascular risk factors,
 machine learning performance, and patient-level risk exploration.
 
+cat << 'EOF'
 ### Executive Dashboard
 ![Executive Dashboard](Screenshot%202026-12-16%20201745.png)
+*3,656 patients, 15.24% developed CHD within 10 years — the baseline rate every model in this project is measured against.*
 
 ### Patient Risk Segmentation
 ![Patient Risk Segmentation](Screenshot%202026-12-16%20201827.png)
+*1,607 patients land in the Low band, 1,074 Moderate, 975 High — bands set so the observed CHD rate climbs from 5.3% to 15.8% to 31.0% across them (see the main README's calibration note).*
 
 ### Risk Factor Analysis
 ![Risk Factor Analysis](Screenshot%202026-12-16%20201854.png)
+*Patients who developed CHD show higher average glucose, cholesterol and BMI than those who didn't — real but modest gaps, which is why no single factor dominates the model.*
 
 ### Machine Learning Performance
 ![Machine Learning Performance](Screenshot%202026-12-16%20201924.png)
+*All six models cluster in a narrow 0.69–0.74 ROC-AUC band — the reason the simpler, more interpretable logistic regression was chosen for deployment instead of a more complex one.*
 
 ### Feature Importance
 ![Feature Importance](Screenshot%202026-12-16%20201949.png)
+*Age and systolic blood pressure dominate the model's predictions. Education is the only feature pointing the opposite direction — a flag that led to it being dropped from later versions.*
 
 ### Patient Explorer
 ![Patient Explorer](Screenshot%202026-12-16%20202015.png)
-
+*Filter by gender, smoking, hypertension or diabetes to see average risk shift across subgroups — the full-population average lands at 15.32%, matching the dataset's actual 15.24% CHD rate.*
+EOF
 
