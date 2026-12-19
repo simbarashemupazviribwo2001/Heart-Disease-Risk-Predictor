@@ -9,8 +9,6 @@ and machine learning model performance.
 The dashboard complements the Heart Disease Risk Predictor
 developed using Python and Streamlit.
 
-**Note:** this report was built on an earlier 15-feature version of the model (the Feature Importance page includes `education`). The deployed Streamlit app and the main project README use a refined 10-feature version chosen later, which performs equivalently but excludes `education` — see the [main README](../README.md#selected-inputs) for details.
-
 ## Dashboard Pages
 
 ### 1. Executive Dashboard
