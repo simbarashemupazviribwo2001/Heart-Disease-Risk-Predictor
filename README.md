@@ -66,7 +66,7 @@ The following figures were recorded on the **732-patient holdout test set**, whi
 
 | Model | ROC-AUC | Recall | Precision | F1 |
 |---|---:|---:|---:|---:|
-| Logistic regression | Not computed | 0.143 | 0.727 | 0.239 |
+| Logistic regression | 0.736 | 0.143 | 0.727 | 0.239 |
 | Balanced logistic regression | 0.734 | 0.679 | 0.287 | 0.403 |
 | **Balanced logistic regression + RFE (deployed)** | **0.733** | **0.670** | **0.287** | **0.402** |
 | Linear SVM | 0.735 | 0.696 | 0.279 | 0.398 |
